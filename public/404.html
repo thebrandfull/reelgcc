@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ReelGCC</title>
+    <script>
+      // GitHub Pages SPA fallback: redirect any deep link back to the app root,
+      // preserving the path so the client router can restore it.
+      (function () {
+        var seg = location.pathname.split('/').filter(Boolean);
+        // On project pages the first segment is the repo name (the base).
+        var base = seg.length ? '/' + seg[0] + '/' : '/';
+        var target = base + '#redirect=' + encodeURIComponent(location.pathname + location.search);
+        location.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-h: 58px;
+  --hair: rgba(255, 255, 255, 0.08);
+  --hair-strong: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: #0a0a0b;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #f4f1ea;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  letter-spacing: -0.01em;
+}
+
+[lang='ar'],
+[dir='rtl'] {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.snap-y-mandatory {
+  scroll-snap-type: y mandatory;
+}
+.snap-start {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@layer components {
+  /* Flat surfaces with hairline borders — NO blur, NO glow */
+  .surface {
+    @apply bg-ink-850 border border-[color:var(--hair)];
+  }
+  .surface-raised {
+    @apply bg-ink-900 border border-[color:var(--hair)];
+  }
+  .hairline {
+    border-color: var(--hair);
+  }
+  .hairline-t {
+    border-top: 1px solid var(--hair);
+  }
+  .hairline-b {
+    border-bottom: 1px solid var(--hair);
+  }
+
+  /* Buttons — solid, sharp, restrained. Brass is the single accent. */
+  .btn-brass {
+    @apply bg-brass text-ink-950 font-semibold rounded-sm active:opacity-90 transition-opacity;
+  }
+  .btn-solid {
+    @apply bg-sand-50 text-ink-950 font-semibold rounded-sm active:opacity-90 transition-opacity;
+  }
+  .btn-outline {
+    @apply border border-[color:var(--hair-strong)] text-sand-50 font-medium rounded-sm active:bg-white/5 transition-colors;
+  }
+
+  /* Editorial micro-label: uppercase, tracked, tertiary */
+  .label {
+    @apply text-[10px] uppercase tracking-label text-sand-400 font-medium;
+  }
+  .label-brass {
+    @apply text-[10px] uppercase tracking-label text-brass font-semibold;
+  }
+
+  .serif {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #141416 25%, #1f1f23 37%, #141416 63%);
+    background-size: 800px 100%;
+    @apply animate-shimmer;
+  }
+}
+
+/* Scrubber — thin, brass thumb, no glow */
+input[type='range'].scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type='range'].scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+input[type='range'].scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -4px;
+  height: 10px;
+  width: 10px;
+  border-radius: 9999px;
+  background: #b08d57;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle film grain overlay utility for premium depth on media */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
